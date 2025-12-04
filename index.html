@@ -191,6 +191,24 @@
 
   reveals.forEach(r => observer.observe(r));
 </script>
+<body>
+  <h1>My Project</h1>
+  <button onclick="testBackend()">Test Backend</button>
+
+  <script>
+    async function testBackend() {
+      try {
+        const response = await fetch("http://localhost:5000/api/join");
+        const data = await response.json();
+        alert(data.message);
+      } catch (error) {
+        alert("Connection failed! Check if backend is running.");
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+
 
 </body>
 </html>

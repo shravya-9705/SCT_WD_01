@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Backend Test</title>
+</head>
+<body>
+  <h1>Backend Connection Test</h1>
+  <button id="testBtn">Send Test Data</button>
+
+  <script>
+    document.getElementById("testBtn").addEventListener("click", async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/join", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: "Shravya", test: "Backend working!" }),
+        });
+
+        const data = await response.json();
+        alert(data.message);
+      } catch (err) {
+        console.error(err);
+        alert("⚠️ Connection failed! Check if backend is running.");
+      }
+    });
+  </script>
+</body>
+</html>
